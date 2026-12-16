@@ -1,91 +1,21 @@
-# Chat Fine-Tuning Analysis Tool
+# Chat fine-tuning • From examples to held-out evaluation
 
-A Python script for analyzing chat datasets used for OpenAI fine-tuning. This tool validates data format, provides statistics, and estimates token counts for fine-tuning costs.
+A small dataset can look convincing when the same conversations appear on both sides of a split. This project makes it possible to inspect that risk before paying for a training job.
 
-## Features
+## Follow the analysis
 
-- **Format Validation**: Checks for common format errors in chat datasets
-- **Statistical Analysis**: Provides distribution statistics for messages and tokens
-- **Cost Estimation**: Estimates fine-tuning costs based on token usage
-- **Data Warnings**: Identifies potential issues like missing system/user messages
+[Inspect message structure](chat_fine_tuning_analysis.py), [review the split logic](split_data.py) and examine [the training entry point](run_fine_tuning.py) in that order. Keep the test file out of model and prompt selection.
 
-## Installation
+The checked-in split contains 257 training, 32 evaluation and 33 test conversations. Exact-record comparison cannot detect paraphrases or examples from the same source. Provider jobs in the [training guide](FINE_TUNING_GUIDE.md) are separate, billable operations.
 
-### Using Virtual Environment (Recommended)
+## Offline check
 
-```bash
-# Create virtual environment
-python3 -m venv venv
-
-# Activate virtual environment
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-
-# Install dependencies
-pip install -r requirements.txt
+```sh
+python3 check_splits.py
 ```
 
-### Direct Installation
+## Results and limits
 
-```bash
-pip install -r requirements.txt
-```
+The three splits reconstruct all 322 records, including multiplicity. Zero exact records appear in multiple splits. No model was trained.
 
-## Usage
-
-### Basic Analysis
-
-```bash
-# Make sure virtual environment is activated
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-
-python chat_fine_tuning_analysis.py data/toy_chat_fine_tuning.jsonl
-```
-
-### Show First Example
-
-```bash
-python chat_fine_tuning_analysis.py data/toy_chat_fine_tuning.jsonl --show-example
-```
-
-### Help
-
-```bash
-python chat_fine_tuning_analysis.py --help
-```
-
-## Dataset Format
-
-The script expects a JSONL file where each line contains a JSON object with a `messages` array. Each message should have:
-
-- `role`: "system", "user", "assistant", or "function"
-- `content`: The message content (string)
-
-Example:
-
-```json
-{
-  "messages": [
-    { "role": "system", "content": "You are a helpful assistant." },
-    { "role": "user", "content": "What is the capital of France?" },
-    { "role": "assistant", "content": "The capital of France is Paris." }
-  ]
-}
-```
-
-## Output
-
-The script provides:
-
-1. **Format Validation**: Lists any format errors found
-2. **Data Analysis**: Statistics on message counts, token distributions
-3. **Cost Estimation**: Estimated tokens and epochs for fine-tuning
-
-## Requirements
-
-- Python 3.7+
-- tiktoken
-- numpy
-
-## License
-
-This project is based on the OpenAI Cookbook examples for fine-tuning analysis.
+[Dataset analysis guide at the original revision](https://github.com/thechenyuzhang/fluid-interface-openai-finetuning/blob/b44807e88d8aada950ee4a5ce24e49a7cde41686/README.md)

@@ -27,3 +27,7 @@ wheels/
 *.egg-info/
 .installed.cfg
 *.egg
+
+# Local development files
+.DS_Store
+.env.local
